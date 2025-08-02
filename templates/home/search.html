@@ -1,0 +1,42 @@
+{% extends "basic.html" %}
+ {% block title %}Blog{% endblock title %} 
+ {% block blogactive %}active{% endblock blogactive %} {% block body %}
+<div class="container my-3">
+        <h2>Search Results :</h2>
+  {% if allposts|length < 1 %}
+        <p> No Search Results found </p>
+        <p >Your search query <b>{{query|truncatechars:30}}</b> didnot match any documents<br> suggestions:</p>
+        <ul>
+            <li>Make sure all words are spelled correctly </li>
+            <li>Try fewer keywords</li>
+            <li>Try more general keywords</li>
+            <li>Try different keywords</li>
+
+        </ul>
+
+
+    {% else %}
+  {% for post in allposts %}
+  <div
+    class="row no-gutters border rounded overflow-hidden flex-md-row my-4 shadow-sm h-md-250 position-relative"
+  >
+    <div class="col p-4 d-flex flex-column position-static">
+      <strong class="d-inline-block mb-2 text-primary">Post by {{post.author}}</strong>
+      <h3 class="mb-0">{{post.title}}</h3>
+      <div class="mb-1 text-muted">{{post.datetime}}</div>
+      <p class="card-text mb-auto">
+        {{post.desc|striptags|truncatechars:300}}
+      </p>
+      <div>
+        <a href="/blog/{{post.slug}}" class="btn btn-primary"
+          >Continue reading</a
+        >
+      </div>
+    </div>
+      {% endfor %}
+  {% endif %}
+  </div>
+  
+  
+</div>
+{% endblock body %}

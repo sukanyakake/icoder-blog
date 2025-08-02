@@ -1,0 +1,33 @@
+{% extends "basic.html" %}
+{% block title %}Home{% endblock title %}
+{% block homeactive %}active{% endblock homeactive %}
+
+{% block body %}
+<div class="container my-4">
+
+  <!-- Hero Section -->
+  <div class="jumbotron text-center bg-gray shadow-sm rounded">
+    <h1 class="display-4">Welcome to <span class="text-primary">iCoder</span>!</h1>
+    <p class="lead">Your daily dose of cutting-edge code, best practices, and real-world dev stories.</p>
+    <hr class="my-4">
+    <p>Whether you're building your first app or scaling for millions, we bring insights that matter—fast, actionable, and sharp.</p>
+    <a class="btn btn-primary btn-lg" href="/blog" role="button">Explore Our Blog</a>
+  </div>
+
+  <!-- Featured Post -->
+  <h2> Our Top viewed Blogs : </h2>
+  {% for post in posts  %}
+  <div class="row no-gutters border rounded overflow-hidden flex-md-row my-4 shadow-sm h-md-250 position-relative bg-white">
+    <div class="col p-4 d-flex flex-column position-static">
+      <strong class="d-inline-block mb-2 text-success">Editor's Pick</strong>
+      <h3 class="mb-0">{{post.title}}</h3>
+      <div class="mb-1 text-muted">{{post.datetime}}</div>
+      <p class="card-text mb-auto">{{post.desc|striptags|truncatechars:100}}</p>
+      <a href="/blog/{{post.slug}}" class="btn btn-outline-primary mt-2">Continue Reading</a>
+    </div>
+  </div>
+
+  
+  {% endfor %}
+</div>
+{% endblock %}

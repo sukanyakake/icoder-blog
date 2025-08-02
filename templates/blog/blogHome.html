@@ -1,0 +1,22 @@
+{% extends "basic.html" %}
+{% block title %}Blog{% endblock title %} 
+{% block blogactive %}active{% endblock blogactive %} 
+
+{% block body %}
+<div class="container my-4">
+  <h2>iCoders Coding Blogs:</h2>
+
+  {% for post in allposts %}
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">
+        <a href="/blog/{{post.slug}}" class="text-dark">{{ post.title }}  </a>
+      </h5>
+      <h6 class="card-subtitle mb-2 text-muted">Post by {{ post.author }} | {{ post.datetime }}    ({{post.views}})views</h6>
+      <p class="card-text">{{ post.desc|striptags|truncatechars:300 }}</p>
+      <a href="/blog/{{post.slug}}" class="mr-auto btn btn-primary">Continue reading</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock body %}
